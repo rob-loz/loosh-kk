@@ -269,6 +269,34 @@ window.visualViewport?.addEventListener("resize", fitH);
 document.fonts?.ready.then(fitH);
 setTimeout(fitH, 600);
 
+/* ---- ?debug: show what this device reports, to diagnose layout problems ---- */
+if (/[?&]debug\b/.test(location.search)) {
+  const box = document.createElement("pre");
+  box.style.cssText = "position:fixed;left:6px;right:6px;top:6px;z-index:99;background:#fff;color:#000;font:12px/1.35 monospace;padding:8px;border:2px solid #d7263d;border-radius:8px;white-space:pre-wrap;max-height:60%;overflow:auto";
+  document.body.appendChild(box);
+  const show = () => {
+    const r = document.documentElement, v = window.visualViewport;
+    const names = [...document.querySelectorAll(".nm")].map(e=>e.getBoundingClientRect());
+    const low = [...document.querySelectorAll("body *")].filter(e=>!e.closest("#snow")&&!e.closest("pre")).map(e=>[e,e.getBoundingClientRect()]).sort((a,b)=>b[1].bottom-a[1].bottom)[0];
+    const wide = [...document.querySelectorAll("body *")].filter(e=>!e.closest("#snow")&&!e.closest("pre")).map(e=>[e,e.getBoundingClientRect()]).sort((a,b)=>b[1].right-a[1].right)[0];
+    const tag = e => e.tagName.toLowerCase() + (e.id?"#"+e.id:"") + (typeof e.className==="string"&&e.className?"."+e.className.split(" ")[0]:"");
+    box.textContent = [
+      "build 8",
+      "inner " + innerWidth + " x " + innerHeight + "   client " + r.clientWidth + " x " + r.clientHeight,
+      "visual " + (v ? Math.round(v.width) + " x " + Math.round(v.height) + "  scale " + v.scale.toFixed(2) + "  offTop " + Math.round(v.offsetTop) : "n/a"),
+      "screen " + screen.width + " x " + screen.height + "  dpr " + devicePixelRatio,
+      "page " + r.scrollWidth + " x " + r.scrollHeight + "   scrollY " + Math.round(scrollY),
+      "--app-h " + (r.style.getPropertyValue("--app-h") || "unset") + "   body h " + Math.round(document.body.getBoundingClientRect().height),
+      "h1 font " + getComputedStyle(document.querySelector("h1")).fontSize + "  p font " + getComputedStyle(document.querySelector("header p")).fontSize,
+      "lowest name bottom " + Math.round(Math.max(...names.map(n=>n.bottom))),
+      "lowest thing " + tag(low[0]) + " " + Math.round(low[1].bottom),
+      "widest thing " + tag(wide[0]) + " " + Math.round(wide[1].right),
+      navigator.userAgent
+    ].join("\n");
+  };
+  show(); setInterval(show, 1000);
+}
+
 /* ---- snow ---- */
 document.getElementById("snow").innerHTML = Array.from({length:40},()=>
   `<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*14}s;transform:scale(${.4+Math.random()})"></i>`).join("");
