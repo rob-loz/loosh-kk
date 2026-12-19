@@ -59,13 +59,13 @@ header{padding:10px 12px 0;flex:none}
 header h1{font-size:clamp(30px,9vw,40px)}
 header p{font-size:13px;line-height:1.35;margin-top:4px}
 .garland{margin-top:6px}
-main{flex:1;min-height:0;width:100%;display:flex;padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+main{flex:1;min-height:0;width:100%;display:flex;padding:10px 10px max(28px,calc(env(safe-area-inset-bottom) + 16px))}
 .yw{flex:1;min-height:0;display:flex;width:100%}
 #crew{flex:1;height:100%;margin:0;gap:8px;grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-rows:auto}
 #crew li{min-height:0}
 #crew button{padding:0;border-radius:16px;min-height:0;overflow:hidden;display:block}
-#crew svg.elf{position:absolute;top:4px;left:4px;width:calc(100% - 8px);height:calc(100% - 30px);max-width:none}
-#crew .nm{position:absolute;left:0;right:0;bottom:5px;font-size:15px;line-height:20px;margin:0}
+#crew svg.elf{position:absolute;top:4px;left:4px;width:calc(100% - 8px);height:calc(100% - 32px);max-width:none}
+#crew .nm{position:absolute;left:0;right:0;bottom:4px;font-size:15px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @keyframes bob{to{transform:translateY(-1.5px)}}
 @keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
@@ -244,7 +244,7 @@ const dog = (n) => {
 const esc = s => String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 
 /* ---- fit to the visible screen height ---- */
-const fitH = () => document.documentElement.style.setProperty("--app-h", (window.visualViewport?.height || innerHeight) + "px");
+const fitH = () => document.documentElement.style.setProperty("--app-h", Math.min(innerHeight, document.documentElement.clientHeight || innerHeight, window.visualViewport?.height || innerHeight) + "px");
 fitH(); addEventListener("resize", fitH); window.visualViewport?.addEventListener("resize", fitH);
 
 /* ---- snow ---- */
