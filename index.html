@@ -245,8 +245,31 @@ const dog = (n) => {
 const esc = s => String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 
 /* ---- fit to the visible screen height ---- */
-const fitH = () => document.documentElement.style.setProperty("--app-h", Math.min(innerHeight, document.documentElement.clientHeight || innerHeight, window.visualViewport?.height || innerHeight) + "px");
-fitH(); addEventListener("resize", fitH); window.visualViewport?.addEventListener("resize", fitH);
+// Phones disagree about how tall the screen is, so measure what's actually visible,
+// then check the result and shrink until nothing is left below the fold.
+const probe = document.createElement("div");
+probe.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:1px;pointer-events:none;visibility:hidden";
+document.body.appendChild(probe);
+const root = document.documentElement;
+const fitH = () => {
+  if (!matchMedia("(max-width:700px)").matches) { root.style.removeProperty("--app-h"); return; }
+  const seen = Math.min(innerHeight, root.clientHeight || innerHeight, window.visualViewport?.height || innerHeight, probe.getBoundingClientRect().bottom);
+  root.style.setProperty("--app-h", Math.floor(seen) + "px");
+  let tries = 0;
+  const check = () => {
+    const over = root.scrollHeight - Math.min(innerHeight, window.visualViewport?.height || innerHeight);
+    if (over > 0 && tries++ < 4) {
+      root.style.setProperty("--app-h", Math.floor(parseFloat(root.style.getPropertyValue("--app-h")) - over - 2) + "px");
+      requestAnimationFrame(check);
+    } else if (scrollY) scrollTo(0, 0);
+  };
+  requestAnimationFrame(check);
+};
+fitH();
+for (const ev of ["resize","orientationchange","load","pageshow"]) addEventListener(ev, fitH);
+window.visualViewport?.addEventListener("resize", fitH);
+document.fonts?.ready.then(fitH);
+setTimeout(fitH, 600);
 
 /* ---- snow ---- */
 document.getElementById("snow").innerHTML = Array.from({length:40},()=>
