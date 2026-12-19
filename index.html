@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loosh Kris Kringle</title>
+<meta name="claude:search" content="A family Kris Kringle (Secret Santa) draw page. Each person taps their cartoon elf, types their secret login code and unwraps a present to see who they are buying a gift for. Festive green and red page with falling snow, illustrated elves and elf dogs, and confetti on the reveal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#11402f,#0a261c);--ink:#fff8ec;--red:#d7263d;--gold:#f6c445;--card:light-dark(#1a5240,#123527);--paper:#fff8ec;--dark:#1d1a16}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:"Mountains of Christmas",cursive;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+header{position:relative;z-index:1;text-align:center;padding:36px 16px 8px;background:linear-gradient(var(--red),var(--red)) bottom/100% 0 no-repeat}
+header h1{font-size:clamp(44px,9vw,76px);color:var(--gold);text-shadow:0 3px 0 #0006}
+header p{margin:6px auto 0;max-width:34em;font-size:18px}
+.garland{height:22px;margin-top:18px;background:radial-gradient(circle at 10px 6px,var(--red) 6px,transparent 7px) 0 0/40px 22px,radial-gradient(circle at 30px 14px,var(--gold) 6px,transparent 7px) 0 0/40px 22px}
+</style>
+<div id="snow"></div>
+<header>
+  <h1>Loosh Kris Kringle</h1>
+  <p>Find your elf, tap it, and enter your secret code to find out who you're buying for. Shh, no peeking at anyone else's!</p>
+  <div class="garland"></div>
+</header>
+
+<style>
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px 16px 48px}
+#crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(10px,2.5vw,22px);list-style:none;padding:0;margin:8px auto 0;max-width:720px}
+#crew li{display:flex}#crew li:nth-child(7):last-child{grid-column:2}
+#crew button{width:100%;background:var(--card);border:0;border-radius:22px;padding:12px 8px 14px;color:var(--ink);transition:transform .2s;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+#crew button:hover{transform:translateY(-6px) rotate(-2deg)}
+#crew svg.elf{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
+#crew .nm{display:block;font-weight:900;font-size:clamp(16px,3vw,20px);margin-top:4px}
+.yw{position:relative;max-width:760px;margin:0 auto}
+#yard{position:absolute;inset:-20px;pointer-events:none;z-index:2}
+.dog{position:absolute;left:0;top:0;will-change:transform}
+.dog .fl{transition:transform .2s ease-out}.dog.r .fl{transform:scaleX(-1)}
+.dog svg{width:100%;height:auto;display:block;overflow:visible}
+.dog.run svg{animation:bob .17s infinite alternate ease-in-out}
+.dog.run .lg,.dog.run .lg2{animation:leg .17s infinite alternate ease-in-out;transform-box:fill-box;transform-origin:50% 0}
+.dog.run .lg2{animation-direction:alternate-reverse}
+.dog .tg{animation:pant .28s infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.woof{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:#fff;color:#1d1a16;font:900 13px Nunito,sans-serif;padding:2px 8px;border-radius:10px;white-space:nowrap;animation:pop .3s}
+@keyframes bob{to{transform:translateY(-1.5px)}}
+@keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes pant{to{transform:scaleY(.72)}}
+
+.note{font-size:14px;opacity:.75;text-align:center;margin-top:28px}
+</style>
+<main>
+  <div class="yw"><ul id="crew"></ul><div id="yard" aria-hidden="true"></div></div>
+  
+</main>
+
+<style>
+#modal{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:#0009;padding:16px}
+#modal.on{display:grid}
+.sheet{background:var(--paper);color:var(--dark);border-radius:26px;width:min(460px,100%);padding:26px 22px;text-align:center;position:relative;border:6px solid var(--red)}
+.sheet h2{font-size:40px;color:var(--red)}
+.sheet .x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:28px;width:44px;height:44px;color:var(--dark)}
+.sheet svg.elf{width:110px;height:auto}
+#login input{font:700 20px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:center;width:100%;padding:12px;border:3px solid #11402f;border-radius:14px;margin:12px 0;background:#fff;color:var(--dark)}
+.go{background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:900;font-size:18px;min-height:48px}
+#err{color:var(--red);font-weight:700;min-height:1.5em;margin:6px 0 0}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#gift{background:none;border:0;padding:0;margin:8px auto;display:block}
+#gift svg{width:200px;height:auto;overflow:visible}
+#gift .lid{transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform-origin:100px 70px}
+#gift.open .lid{transform:translate(70px,-120px) rotate(35deg);opacity:0;transition:transform .7s,opacity .7s .4s}
+#gift:not(.open){animation:wobble 1.6s infinite}
+@keyframes wobble{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}}
+#who{display:none}
+#who.on{display:block;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+#who .big{font:700 48px "Mountains of Christmas",cursive;color:#11402f;line-height:1}
+
+.conf{position:fixed;top:-12px;width:10px;height:16px;z-index:9;pointer-events:none;animation:drop 2.4s ease-in forwards}
+@keyframes drop{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+</style>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet" id="sheet">
+    <button class="x" id="close" aria-label="Close">×</button>
+    <div id="login">
+      <div id="me"></div>
+      <h2 id="mt">Hi there!</h2>
+      <p>Type your secret code to unlock your present.</p>
+      <form id="f"><input id="code" autocomplete="off" spellcheck="false" placeholder="e.g. TINSEL-AB12" aria-label="Secret code"><button class="go">Unlock</button></form>
+      <p id="err" aria-live="polite"></p>
+    </div>
+    <div id="reveal" hidden>
+      <p><b>Your present is here!</b> Tap it to unwrap.</p>
+      <button id="gift" aria-label="Unwrap present"></button>
+      <div id="who" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"iter": 150000, "blobs": {"Lou": {"s": "oAKWfZ2CSouN6cixZWM//w==", "i": "bl9tCUpCiQBZFKVu", "c": "u9CML4dpkETQLPAkjBYnGXUjL6HV3+m8+BTVQlaR71s="}, "Rob": {"s": "HCYe3dlhHq9nPGZCNT3kUQ==", "i": "7jbZAnMELgohOwEP", "c": "n82xeG1MaefLrsunkMig/H4cL2lEV8HCIvUMbllO8A=="}, "Holly": {"s": "6dN0MRPgnSOKrVS5N0/7lg==", "i": "v3rJD6KwadPqXHx5", "c": "p2FTS/Uok1v9A4mH+rwVTiN8Q4BI4o/mD+V7jZQ="}, "Jeremy": {"s": "b3043px2a9Oq/SkphhBkcA==", "i": "Gy/v0zgRI1uRVATY", "c": "LKyTuNSLIkbwgvWqDiBWNtkDRAqga19/heLgguD1Rw=="}, "Ivy": {"s": "fezcu1xjkIl5/rBYiwWyvw==", "i": "rSHEA0iQdFntzgGy", "c": "H3R9qOY3UO/B+7Z1qkkZm/tU5VI/dF9wWazBfpU="}, "Tom": {"s": "LoggPD3JjsvJJ1aOQDyILw==", "i": "q7U2xAKHZIrWdSmD", "c": "/nIpcV8vnjJDmXeAtoiMyWYFNhhJ5RcSp3VZApk="}, "Lizzy": {"s": "0xm6bFy+8H9y2/HYsPfnXA==", "i": "1yRLkpCYCLfdTUHt", "c": "4u07a59dEcO5NEkl1fCf1dGM831oCvYKIXW3cY4="}}};
+{
+/* ---- looks: placeholders until photos arrive ---- */
+const LOOK = {
+  Lou:{skin:"#efc5a4",hair:"#4b3328",style:"long",part:1,grin:1,hat:"#d7263d",tunic:"#2e8b57"},
+  Rob:{skin:"#f3c7aa",hair:"#9a7a5e",style:"bald",mo:"#5a361f",moNarrow:1,stubble:"#3e2e24",glasses:"tort",grin:1,hat:"#2e8b57",tunic:"#d7263d"},
+  Holly:{skin:"#f3c8a8",hair:"#9a6a3e",hl:"#cf9f5c",style:"wavy",part:1,hoops:1,hat:"#d7263d",tunic:"#2e8b57"},
+  Jeremy:{skin:"#f3c4a3",hair:"#7a5030",style:"curly",beard:"#b8562b",freckles:1,grin:1,hat:"#d7263d",tunic:"#2e8b57"},
+  Ivy:{skin:"#efc8a6",hair:"#2b1e19",style:"long",part:1,glasses:"rectdark",grin:1,hat:"#1f6fb2",tunic:"#d7263d"},
+  Tom:{skin:"#efc19e",hair:"#2e211a",style:"fade",beard:"#3a2a1f",longBeard:1,mo:"#3a2a1f",glasses:"aviator",grin:1,bowtie:1,hat:"#1f6fb2",tunic:"#d7263d"},
+  Lizzy:{skin:"#f4cdb2",hair:"#6b4a36",style:"back",bandana:1,freckles:1,stud:1,grin:1,hat:"#2e8b57",tunic:"#1f6fb2"}
+};
+const DOGS = {
+  Magnolia:{fur:"#b59a86",ig:1,hat:"#d7263d"},
+  Elvis:{fur:"#4a2b1d",ear:"flop",amber:1,big:1,hat:"#d7263d"},
+  "Peggy Sue":{fur:"#1d1a18",kelpie:1,hat:"#2e8b57"}
+};
+
+const elf = (o,t) => {
+  const back = o.style==="wavy" ? `<path d="M30 66 Q20 80 28 92 Q18 104 26 116 Q20 128 32 136 Q38 140 44 132 L76 132 Q82 140 88 136 Q100 128 94 116 Q102 104 92 92 Q100 80 90 66Z" fill="${o.hair}"/><path d="M28 80 q-6 10 2 20 q-6 10 2 22 M92 80 q6 10 -2 20 q6 10 -2 22" stroke="${o.hl}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+             : o.style==="long" ? `<path d="M30 70 Q26 128 40 132 L80 132 Q94 128 90 70Z" fill="${o.hair}"/>`
+             : o.style==="curly" ? [[28,62],[22,72],[26,84],[32,94],[92,62],[98,72],[94,84],[88,94]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${o.hair}"/><path d="M${x-4} ${y} a4 4 0 1 1 4 4" stroke="#000" stroke-opacity=".25" stroke-width="1.6" fill="none"/>`).join("")
+             : o.style==="bob" ? `<path d="M30 68 Q26 104 38 106 L82 106 Q94 104 90 68Z" fill="${o.hair}"/>` : "";
+  const fringe = o.style==="back" ? `<path d="M32 78 Q30 62 44 62 L40 70 Q35 72 35 82Z M88 78 Q90 62 76 62 L80 70 Q85 72 85 82Z" fill="${o.hair}"/><circle cx="92" cy="74" r="9" fill="${o.hair}"/>`
+    : o.sweep ? `<path d="M32 76 Q34 60 60 62 Q78 62 88 72 Q70 64 52 70 Q40 74 32 80Z" fill="${o.hair}"/>`
+    : o.style==="fade" ? `<path d="M33 72 Q33 62 42 62 L40 76Z M87 72 Q87 62 78 62 L80 76Z" fill="${o.hair}" opacity=".35"/><path d="M42 62 Q60 54 78 62Z" fill="${o.hair}"/>`
+    : o.style==="buzz" ? `<path d="M33 70 Q34 62 40 62 L40 74Z M87 70 Q86 62 80 62 L80 74Z" fill="${o.hair}" opacity=".55"/>`
+    : o.part ? `<path d="M33 74 Q38 64 58 62 Q50 70 34 80Z M87 74 Q82 64 62 62 Q70 70 86 80Z" fill="${o.hair}"/>`
+    : o.style==="curly" || o.style==="bald" ? ""
+    : `<path d="M34 66 Q60 80 86 66 L86 62 L34 62Z" fill="${o.hair}"/>`;
+  const beard = o.longBeard ? `<path d="M34 80 Q30 112 42 126 Q50 140 60 142 Q70 140 78 126 Q90 112 86 80 Q80 96 72 92 Q60 88 48 92 Q40 96 34 80Z" fill="${o.beard}"/>`
+    : o.beard ? `<path d="M34 80 Q34 118 60 120 Q86 118 86 80 Q80 96 72 92 Q60 88 48 92 Q40 96 34 80Z" fill="${o.beard===1?o.hair:o.beard}"/>` : "";
+  const spk = o.sp ? Array.from({length:44},(_,i)=>{const a=i*2.39996,r=Math.sqrt(i/44);const x=60+Math.cos(a)*r*24,y=104+Math.sin(a)*r*13;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".9" fill="${i%3?"#3d3a36":"#f4f2ee"}" opacity=".6"/>`}).join("") : "";
+  const frk = o.freckles ? [[42,87],[46,84],[49,88],[71,88],[74,84],[78,87]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.1" fill="#b86a45" opacity=".7"/>`).join("") : "";
+  const stub = o.stubble ? `<path d="M38 88 Q40 110 60 112 Q80 110 82 88 Q74 102 60 102 Q46 102 38 88Z" fill="${o.stubble}" opacity=".6"/>` : "";
+  const mo = o.moNarrow ? `<g transform="translate(0 2.5)"><path d="M45 96 Q46 86 54 86 Q58 86 60 89 Q62 86 66 86 Q74 86 75 96 Q70 92 64 94 Q60 95 56 94 Q50 92 45 96Z" fill="${o.mo}"/><path d="M50 88v5M54 87v6M58 88v5M62 88v5M66 87v6M70 88v5" stroke="#2e1b10" stroke-width="1.1" opacity=".5"/></g>`
+    : o.mo ? `<path d="M42 95 Q48 85 60 89 Q72 85 78 95 Q70 91 60 94 Q50 91 42 95Z" fill="${o.mo}"/>` : "";
+  const mouth = o.grin ? `<path d="M50 ${o.mo?97:94} Q60 ${o.mo?108:106} 70 ${o.mo?97:94}Z" fill="#fff" stroke="#1d1a16" stroke-width="2" stroke-linejoin="round"/>`
+    : `<path d="M51 93 Q60 101 69 93" fill="none" stroke="#1d1a16" stroke-width="2.5" stroke-linecap="round"/>`;
+  const specs = o.glasses==="clear" ? `<g fill="#fff" fill-opacity=".18" stroke="#e9e3d8" stroke-width="2.5"><circle cx="50" cy="80" r="8.5"/><circle cx="70" cy="80" r="8.5"/><path d="M58.5 79h3M41.5 79l-6-2M78.5 79l6-2" fill="none"/></g>`
+    : o.glasses==="rectdark" ? `<g fill="none" stroke="#1d1a16" stroke-width="3"><rect x="40" y="73" width="17" height="13" rx="3"/><rect x="63" y="73" width="17" height="13" rx="3"/><path d="M57 78h6M40 77l-6-2M80 77l6-2"/></g>`
+    : o.glasses==="two" ? `<g fill="none" stroke-width="3.5"><path d="M41 80 a9 9 0 0 1 18 0 M61 80 a9 9 0 0 1 18 0 M59 79h2" stroke="#1f5f86"/><path d="M41 80 a9 9 0 0 0 18 0 M61 80 a9 9 0 0 0 18 0" stroke="#9a7450"/><path d="M41 78l-6-2M79 78l6-2" stroke="#1f5f86"/></g>`
+    : o.glasses==="rect" ? `<g fill="none" stroke="#5a5550" stroke-width="1.6"><rect x="41" y="74" width="16" height="11" rx="2"/><rect x="63" y="74" width="16" height="11" rx="2"/><path d="M57 78h6M41 77l-6-2M79 77l6-2"/></g>`
+    : o.glasses==="aviator" ? `<g stroke="#d8b35a" stroke-width="2"><path d="M41 75 h17 q1 10 -8 12 q-10 0 -9 -12Z M62 75 h17 q1 12 -9 12 q-9 -2 -8 -12Z" fill="#3b2b2b"/><path d="M58 76 h4 M42 74 h36" fill="none"/></g><path d="M45 79l4-3M66 79l4-3" stroke="#fff" stroke-width="1.6" opacity=".45" stroke-linecap="round"/>`
+    : o.glasses==="sun" ? `<g stroke="#e9e3d8" stroke-width="2.5"><circle cx="50" cy="80" r="8.5" fill="#5e3b2a"/><circle cx="70" cy="80" r="8.5" fill="#5e3b2a"/><path d="M58.5 79h3M41.5 79l-6-2M78.5 79l6-2" fill="none"/></g><path d="M45 76l4-3M65 76l4-3" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>`
+    : o.glasses==="tort" ? `<g fill="none" stroke="#3a2016" stroke-width="3.5"><circle cx="50" cy="80" r="8.5"/><circle cx="70" cy="80" r="8.5"/><path d="M58.5 79h3M41.5 79l-6-2M78.5 79l6-2"/></g>`
+    : o.glasses ? `<g fill="none" stroke="#1d1a16" stroke-width="2.5"><circle cx="50" cy="80" r="8"/><circle cx="70" cy="80" r="8"/><path d="M58 80h4"/></g>` : "";
+  return `<svg class="elf" viewBox="0 0 120 172" role="img" aria-label="${t||"elf"}">
+  ${back}
+  <path d="M36 172 L42 118 Q60 106 78 118 L84 172Z" fill="${o.tunic}"/>
+  <path d="M42 118 l6 8 6-8 6 8 6-8 6 8 6-8 Q60 108 42 118Z" fill="#f6c445"/>
+  ${o.bowtie?`<path d="M50 114 Q38 126 36 146 L44 147 Q46 130 54 118Z M70 114 Q84 122 86 140 L79 142 Q76 128 66 118Z" fill="#1d1a16"/>`:""}
+  <rect x="38" y="148" width="44" height="8" fill="#1d1a16"/><rect x="55" y="146" width="10" height="12" rx="2" fill="none" stroke="#f6c445" stroke-width="3"/>
+  <polygon points="35,74 12,60 36,90" fill="${o.skin}"/><polygon points="85,74 108,60 84,90" fill="${o.skin}"/>
+  <circle cx="60" cy="80" r="27" fill="${o.skin}"/>
+  ${beard}${spk}${stub}
+  <circle cx="46" cy="92" r="5" fill="#ff8f8f" opacity=".55"/><circle cx="74" cy="92" r="5" fill="#ff8f8f" opacity=".55"/>${frk}
+  <circle cx="50" cy="80" r="3.5" fill="#1d1a16"/><circle cx="70" cy="80" r="3.5" fill="#1d1a16"/>
+  ${mouth}${mo}
+  ${specs}
+  ${fringe}
+  <path d="M30 62 Q48 4 102 14 Q70 22 90 62Z" fill="${o.hat}"/>
+  <circle cx="103" cy="14" r="8" fill="#fff"/>${o.hoops?`<circle cx="35" cy="92" r="3" fill="none" stroke="#e0b440" stroke-width="2"/><circle cx="85" cy="92" r="3" fill="none" stroke="#e0b440" stroke-width="2"/>`:""}${o.stud?`<circle cx="55.5" cy="88" r="1.6" fill="#d9dde2" stroke="#8a9097" stroke-width=".6"/>`:""}
+  <rect x="27" y="56" width="66" height="11" rx="5.5" fill="#fff"/>
+  ${o.style==="curly"?[34,42,50,58,66,74,82,88].map((x,i)=>`<circle cx="${x}" cy="${68+(i%2)*3}" r="6.5" fill="${o.hair}"/><path d="M${x-3} ${68+(i%2)*3} a3 3 0 1 1 3 3" stroke="#000" stroke-opacity=".25" stroke-width="1.4" fill="none"/>`).join(""):""}
+  ${o.bandana?`<path d="M64 58 Q70 34 88 40 Q86 52 74 60Z M78 60 Q100 46 110 58 Q100 68 82 66Z" fill="#e0142c" stroke="#8e0c1b" stroke-width="1.5"/><path d="M30 64 Q60 54 90 64 L90 76 Q60 66 30 76Z" fill="#e0142c" stroke="#8e0c1b" stroke-width="1.5"/>${[[38,69],[48,65],[60,63],[72,65],[82,69],[44,72],[66,68],[78,72],[74,48],[96,58]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join("")}<circle cx="78" cy="61" r="6" fill="#b30f22"/>`:""}
+  </svg>`;
+};
+const dog = (n) => {
+  const o = DOGS[n];
+  if (o.kelpie) return `<svg viewBox="0 0 110 106" role="img" aria-label="${n}, elf dog">
+  <ellipse cx="66" cy="74" rx="30" ry="14" fill="#1d1a18"/>
+  <path d="M44 62 Q44 86 56 86 Q64 80 60 62Z" fill="#f4ede6"/>
+  <rect class="lg" x="44" y="78" width="8" height="26" rx="4" fill="#c98a4a"/><rect class="lg2" x="80" y="78" width="8" height="26" rx="4" fill="#c98a4a"/>
+  <path d="M94 70 q14 -6 10 -22" stroke="#1d1a18" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M32 34 L30 4 L48 24Z" fill="#1d1a18"/><path d="M34 28 L33 11 L44 24Z" fill="#e8a7a0"/>
+  <path d="M64 24 L82 18 Q86 22 80 30 L74 36Z" fill="#1d1a18"/><path d="M80 18 Q90 22 86 34 Q84 28 80 24Z" fill="#c98a4a"/>
+  <circle cx="54" cy="44" r="21" fill="#1d1a18"/>
+  <path d="M38 48 Q40 64 54 66 Q68 64 70 48 Q62 54 54 52 Q46 54 38 48Z" fill="#c98a4a"/>
+  <path d="M52 40 Q54 38 56 40 L58 56 Q54 58 50 56Z" fill="#f4ede6" opacity=".85"/>
+  <ellipse cx="45" cy="36" rx="4" ry="2.6" fill="#c98a4a"/><ellipse cx="63" cy="36" rx="4" ry="2.6" fill="#c98a4a"/>
+  <circle cx="46" cy="43" r="3" fill="#6b3f1e"/><circle cx="62" cy="43" r="3" fill="#6b3f1e"/>
+  <circle cx="47" cy="42" r="1" fill="#fff"/><circle cx="63" cy="42" r="1" fill="#fff"/>
+  <ellipse cx="54" cy="58" rx="5" ry="3.8" fill="#000"/>
+  <path d="M42 64 Q54 72 66 64" stroke="#f2a7c4" stroke-width="4" fill="none" stroke-linecap="round"/><path class="tg" d="M50 61 q0 15 4.5 15 q4.5 0 4.5 -15Z" fill="#ff7a9a" stroke="#d9506f" stroke-width=".8"/>
+  <path d="M40 26 Q46 -6 76 4 Q60 10 64 26Z" fill="${o.hat}"/><circle cx="77" cy="4" r="5" fill="#fff"/>
+  <rect x="37" y="22" width="32" height="7" rx="3.5" fill="#fff"/>
+  </svg>`;
+  if (o.ig) return `<svg viewBox="0 0 110 112" role="img" aria-label="${n}, elf dog">
+  <ellipse cx="66" cy="74" rx="28" ry="13" fill="${o.fur}"/>
+  <path d="M50 70 Q54 86 60 84 L66 72Z" fill="#f4ede6"/>
+  <rect class="lg" x="44" y="76" width="6" height="34" rx="3" fill="#f4ede6"/><g class="lg2"><rect x="82" y="76" width="6" height="34" rx="3" fill="${o.fur}"/><rect x="82" y="102" width="6" height="8" rx="3" fill="#f4ede6"/></g>
+  <path d="M92 70 q16 -4 12 -24" stroke="${o.fur}" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M44 56 Q46 74 52 72 Q56 66 58 58Z" fill="${o.fur}"/>
+  <path d="M38 30 Q26 26 28 40 Q34 36 40 38Z M62 28 Q78 20 76 36 Q70 32 62 36Z" fill="#8c705e"/>
+  <ellipse cx="50" cy="42" rx="17" ry="15" fill="${o.fur}"/>
+  <path d="M42 46 Q40 62 50 64 Q60 62 58 46Z" fill="#f4ede6"/>
+  <path d="M48 26 Q50 24 52 26 L53 48 Q50 50 47 48Z" fill="#f4ede6"/>
+  <circle cx="42" cy="42" r="3.4" fill="#111"/><circle cx="58" cy="42" r="3.4" fill="#111"/>
+  <circle cx="43" cy="41" r="1" fill="#fff"/><circle cx="59" cy="41" r="1" fill="#fff"/>
+  <path class="tg" d="M47 63 q0 13 3.5 13 q3.5 0 3.5 -13Z" fill="#ff7a9a" stroke="#d9506f" stroke-width=".8"/><ellipse cx="50" cy="61" rx="4" ry="3" fill="#6d5a55"/>
+  <path d="M38 26 Q46 -6 76 4 Q60 10 62 26Z" fill="${o.hat}"/><circle cx="77" cy="4" r="5" fill="#fff"/>
+  <rect x="35" y="22" width="30" height="7" rx="3.5" fill="#fff"/>
+  </svg>`;
+  const ears = o.ear==="up" ? `<polygon points="34,30 38,8 48,26" fill="${o.fur}"/><polygon points="62,26 72,8 76,30" fill="${o.fur}"/>`
+                            : `<ellipse cx="33" cy="40" rx="9" ry="16" fill="${o.fur}" transform="rotate(12 33 40)"/><ellipse cx="77" cy="40" rx="9" ry="16" fill="${o.fur}" transform="rotate(-12 77 40)"/><ellipse cx="33" cy="42" rx="5" ry="11" fill="#000" opacity=".15" transform="rotate(12 33 42)"/><ellipse cx="77" cy="42" rx="5" ry="11" fill="#000" opacity=".15" transform="rotate(-12 77 42)"/>`;
+  return `<svg viewBox="0 0 110 106" class="${o.big?"big":""}" role="img" aria-label="${n}, elf dog">
+  <ellipse cx="62" cy="76" rx="32" ry="16" fill="${o.fur}"/>
+  <rect class="lg" x="38" y="78" width="9" height="26" rx="4.5" fill="${o.fur}"/><rect class="lg2" x="74" y="78" width="9" height="26" rx="4.5" fill="${o.fur}"/>
+  <path d="M92 70 q14 -10 10 -22" stroke="${o.fur}" stroke-width="6" fill="none" stroke-linecap="round"/>
+  ${ears}
+  <circle cx="55" cy="44" r="21" fill="${o.fur}"/>
+  <ellipse cx="55" cy="54" rx="11" ry="8" fill="${o.amber?"#6a4230":"#fff"}" opacity="${o.amber?1:.35}"/>
+  ${o.amber?`<circle cx="47" cy="42" r="4.2" fill="#e0962e"/><circle cx="63" cy="42" r="4.2" fill="#e0962e"/><circle cx="49" cy="42" r="2.2" fill="#111"/><circle cx="65" cy="42" r="2.2" fill="#111"/><path d="M42 38.5 Q47 37 52 38.5 M58 38.5 Q63 37 68 38.5" stroke="#2e1a11" stroke-width="2" fill="none"/>`:`<circle cx="47" cy="42" r="3" fill="#111"/><circle cx="63" cy="42" r="3" fill="#111"/>`}
+  <ellipse cx="55" cy="52" rx="4.5" ry="3.5" fill="${o.amber?"#2a1710":"#111"}"/>
+  <path d="M42 28 Q52 -4 82 6 Q66 12 68 28Z" fill="${o.hat}"/><circle cx="83" cy="6" r="5" fill="#fff"/>
+  <rect x="39" y="24" width="32" height="7" rx="3.5" fill="#fff"/>
+  <path d="M46 64 h18" stroke="#d7263d" stroke-width="5" stroke-linecap="round"/><path class="tg" d="M51 57 q0 16 4.5 16 q4.5 0 4.5 -16Z" fill="#ff7a9a" stroke="#d9506f" stroke-width=".8"/>
+  </svg>`;
+};
+const esc = s => String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+
+/* ---- snow ---- */
+document.getElementById("snow").innerHTML = Array.from({length:40},()=>
+  `<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*14}s;transform:scale(${.4+Math.random()})"></i>`).join("");
+
+/* ---- crew ---- */
+const names = Object.keys(LOOK);
+for (let i = names.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
+const GRID = ["#d7263d","#2e8b57","#1f6fb2","#1f6fb2","#d7263d","#2e8b57","#2e8b57","#1f6fb2","#d7263d"];
+const BODY = {}; names.forEach((n,i)=>BODY[n]=GRID[i]);
+const look = n => ({...LOOK[n], tunic: BODY[n]});
+document.getElementById("crew").innerHTML = names.map(n=>`<li><button data-n="${esc(n)}">${elf(look(n),n)}
+  <span class="nm">${esc(n)}</span></button></li>`).join("");
+
+/* ---- dogs chasing each other around the tiles ---- */
+{
+const yard = document.getElementById("yard");
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+// order along the trail: Magnolia leads, Peggy Sue then Elvis chase
+const pack = [{n:"Magnolia",w:.38,k:1.02,gap:0},{n:"Peggy Sue",w:.38,k:.96,gap:.55},{n:"Elvis",w:.6,k:.96,gap:1.15}].map(d=>{
+  const el = document.createElement("div"); el.className = "dog run";
+  el.innerHTML = `<div class="fl">${dog(d.n)}</div>`; yard.appendChild(el);
+  return {...d, el, g:d.gap, face:1};
+});
+const mag = pack[0];
+let path = [], segs = [], L = 1, tw = 200;
+const measure = () => {
+  const yr = yard.getBoundingClientRect();
+  const t = [...document.querySelectorAll("#crew li")].map(li=>{const r=li.getBoundingClientRect();return {l:r.left-yr.left,t:r.top-yr.top,r:r.right-yr.left,b:r.bottom-yr.top}});
+  if (!t.length) return;
+  tw = t[0].r - t[0].l;
+  const rows = [...new Set(t.map(x=>Math.round(x.t)))].sort((a,b)=>a-b).map(top=>t.filter(x=>Math.round(x.t)===top));
+  const ys = [rows[0][0].t + 16];
+  for (let i=0;i<rows.length-1;i++) ys.push((rows[i][0].b + rows[i+1][0].t)/2 + 6);
+  ys.push(rows.at(-1)[0].b + 16);
+  const xl = Math.min(...t.map(x=>x.l)) - 4, xr = Math.max(...t.map(x=>x.r)) + 4;
+  path = [];
+  ys.forEach((y,i)=>{ const a = i%2 ? [xr,xl] : [xl,xr]; path.push([a[0],y],[a[1],y]); });
+  if (ys.length%2) path.push([xr, ys.at(-1)+0.01],[xr+0.01,ys[0]]); // odd count: back up the right side
+  path.push(path[0]);
+  segs = []; L = 0;
+  for (let i=0;i<path.length-1;i++){ const [x1,y1]=path[i],[x2,y2]=path[i+1],len=Math.hypot(x2-x1,y2-y1); segs.push({x1,y1,x2,y2,len,s:L}); L+=len; }
+  pack.forEach(d=>{ d.px = tw*d.w; d.el.style.width = d.px+"px"; });
+};
+const at = s => { s = ((s%L)+L)%L; const g = segs.find(q=>s < q.s+q.len) || segs.at(-1); const f = (s-g.s)/(g.len||1); return {x:g.x1+(g.x2-g.x1)*f, y:g.y1+(g.y2-g.y1)*f, dx:Math.sign(g.x2-g.x1)}; };
+const place = (d, s, dir) => {
+  const p = at(s);
+  if (p.dx) d.face = p.dx*dir;
+  d.el.classList.toggle("r", d.face > 0);
+  d.el.style.transform = `translate(${p.x-d.px/2}px,${p.y-d.px*d.k}px)`;
+  d.el.style.zIndex = Math.round(p.y);
+};
+const woof = () => { const w = document.createElement("span"); w.className = "woof"; w.textContent = "woof!"; mag.el.appendChild(w); setTimeout(()=>w.remove(), 1200); };
+measure();
+const near = x => { x = ((x%L)+L)%L; return x > L/2 ? x-L : x; };   // shortest signed distance round the loop
+const V = () => 1.5*tw;            // cruising speed, px per second
+let dir = 1, phase = "run", phaseEnd = performance.now() + 5000 + Math.random()*4000;
+const start = Math.random()*L;
+pack.forEach(d=>{ d.s = start - d.gap*tw; d.v = 0; });
+// who follows whom: the dog ahead in the direction of travel
+const order = () => dir > 0 ? pack : [...pack].reverse();
+const draw = () => pack.forEach(d => {
+  const p = at(d.s);
+  const moving = Math.abs(d.v) > V()*.15;
+  if (p.dx && moving) d.face = p.dx*Math.sign(d.v);
+  if (d===mag && phase==="turn") d.face = -(p.dx||1)*dir;
+  d.el.classList.toggle("r", d.face > 0);
+  d.el.classList.toggle("run", moving);
+  d.el.style.transform = `translate(${p.x-d.px/2}px,${p.y-d.px*d.k}px)`;
+  d.el.style.zIndex = Math.round(p.y);
+});
+addEventListener("resize", () => { const f = L; measure(); pack.forEach(d=>d.s *= L/f); draw(); });
+if (still) { pack.forEach(d=>d.el.classList.remove("run")); draw(); }
+else {
+  let last = performance.now();
+  const tick = now => {
+    const dt = Math.min((now-last)/1000, .05); last = now;
+    const cruise = V(), acc = cruise*3*dt, spacing = .62*tw;
+    const line = order();
+    line.forEach((d,i) => {
+      let want;
+      if (i===0) want = phase==="run" ? dir*cruise : 0;                 // front dog sets the pace
+      else {
+        const ahead = line[i-1], gap = phase==="run" ? spacing : spacing*.55;
+        const err = near((ahead.s - dir*gap) - d.s);                    // + means it should be further along
+        want = Math.max(-cruise*1.25, Math.min(cruise*1.25, ahead.v + err*2.5));
+        if (Math.sign(want) === -dir && phase==="run") want = 0;        // chasers never run backwards
+      }
+      d.v += Math.max(-acc, Math.min(acc, want - d.v));
+      d.s = ((d.s + d.v*dt) % L + L) % L;
+    });
+    if (phase==="run" && now > phaseEnd) { phase = "turn"; phaseEnd = now + 900; woof(); }
+    else if (phase==="turn" && now > phaseEnd) { dir = -dir; phase = "run"; phaseEnd = now + 5000 + Math.random()*4000; }
+    draw();
+    requestAnimationFrame(tick);
+  };
+  draw(); requestAnimationFrame(tick);
+}
+}
+
+/* ---- crypto ---- */
+const b64 = s => Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(name, code){
+  const b = DATA.blobs[name];
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(b.s),iterations:DATA.iter,hash:"SHA-256"}, base, {name:"AES-GCM",length:256}, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(b.i)}, key, b64(b.c));
+  return JSON.parse(new TextDecoder().decode(pt)).to;
+}
+
+/* ---- modal flow ---- */
+const $ = id => document.getElementById(id);
+let who = null, target = null;
+const GIFT = `<svg viewBox="0 0 200 190"><rect x="25" y="80" width="150" height="105" rx="8" fill="#d7263d"/><rect x="88" y="80" width="24" height="105" fill="#f6c445"/>
+ <g class="lid"><rect x="15" y="58" width="170" height="28" rx="8" fill="#b81d31"/><rect x="88" y="58" width="24" height="28" fill="#f6c445"/>
+ <path d="M100 58 C70 20 40 40 70 58 M100 58 C130 20 160 40 130 58" stroke="#f6c445" stroke-width="10" fill="none" stroke-linecap="round"/></g></svg>`;
+
+function open(n){
+  who = n; target = null;
+  $("me").innerHTML = elf(look(n), n);
+  $("mt").textContent = `Hi ${n}!`;
+  $("err").textContent = ""; $("code").value = "";
+  $("login").hidden = false; $("reveal").hidden = true;
+  $("modal").classList.add("on"); $("code").focus();
+}
+function shut(){ $("modal").classList.remove("on"); who = target = null; $("who").innerHTML = ""; }
+$("crew").addEventListener("click", e => { const b = e.target.closest("button"); if (b) open(b.dataset.n); });
+$("close").addEventListener("click", shut);
+$("modal").addEventListener("click", e => { if (e.target.id==="modal") shut(); });
+addEventListener("keydown", e => { if (e.key==="Escape") shut(); });
+
+const fibs = ["That's not your code. Are you trying to sneak a peek?","Nope! The elves are watching…","Wrong code. Santa's taking notes."];
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const code = $("code").value.trim().toUpperCase().replace(/\s+/g,"");
+  if (!code) return;
+  $("err").textContent = "Checking with the North Pole…";
+  try {
+    target = await unlock(who, code);
+    $("login").hidden = true; $("reveal").hidden = false;
+    $("gift").className = ""; $("gift").innerHTML = GIFT; $("who").className = ""; $("who").innerHTML = "";
+    $("gift").focus();
+  } catch {
+    $("err").textContent = fibs[Math.floor(Math.random()*fibs.length)];
+    $("sheet").classList.remove("shake"); void $("sheet").offsetWidth; $("sheet").classList.add("shake");
+  }
+});
+$("gift").addEventListener("click", () => {
+  if (!target || $("gift").classList.contains("open")) return;
+  $("gift").classList.add("open");
+  setTimeout(() => {
+    $("who").innerHTML = `<p>You're the Kris Kringle for…</p>${elf(look(target), target)}
+      <p class="big">${esc(target)}!</p><p>Keep it secret. Keep it safe.</p>
+      <button class="go" id="hide">Got it, hide this</button>`;
+    $("who").className = "on";
+    $("hide").addEventListener("click", shut);
+    confetti();
+  }, 550);
+});
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const cols = ["#d7263d","#f6c445","#2e8b57","#fff","#1f6fb2"];
+  for (let i=0;i<90;i++){
+    const s = document.createElement("span"); s.className = "conf";
+    s.style.cssText = `left:${Math.random()*100}vw;background:${cols[i%5]};--dx:${(Math.random()-.5)*200}px;animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.5}s`;
+    document.body.appendChild(s); setTimeout(()=>s.remove(), 4000);
+  }
+}
+}
+</script>
+</body>
+</html>
