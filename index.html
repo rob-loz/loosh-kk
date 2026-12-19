@@ -55,18 +55,18 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px 16p
 .woof{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:#fff;color:#1d1a16;font:900 13px Nunito,sans-serif;padding:2px 8px;border-radius:10px;white-space:nowrap;animation:pop .3s}
 /* one screen, no scrolling, on every device */
 html,body{height:100%}
-body{display:flex;flex-direction:column;height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow-x:clip}
-header{flex:none;padding:clamp(8px,2.5vh,28px) 12px 0}
-header h1{font-size:clamp(30px,min(9vw,7vh),68px)}
-header p{font-size:clamp(13px,1.9vh,18px);line-height:1.35;margin-top:4px}
-.garland{margin-top:clamp(6px,1.5vh,16px)}
-main{flex:1;min-height:0;width:100%;display:flex;padding:clamp(8px,1.6vh,18px) 10px max(28px,calc(env(safe-area-inset-bottom) + 16px))}
+body{display:flex;flex-direction:column;overflow-x:clip}
+header{flex:none;padding:clamp(8px,calc(var(--u,1vh)*2.5),28px) 12px 0}
+header h1{font-size:clamp(30px,min(9vw,calc(var(--u,1vh)*7)),68px)}
+header p{font-size:clamp(13px,calc(var(--u,1vh)*1.9),18px);line-height:1.35;margin-top:4px}
+.garland{margin-top:clamp(6px,calc(var(--u,1vh)*1.5),16px)}
+main{flex:1;min-height:0;width:100%;display:flex;padding:clamp(8px,calc(var(--u,1vh)*1.6),18px) 10px max(28px,calc(env(safe-area-inset-bottom) + 16px))}
 .yw{flex:1;min-height:0;display:flex;width:100%}
-#crew{flex:1;height:100%;margin:0 auto;gap:clamp(8px,1.4vh,18px);grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-rows:auto}
+#crew{flex:1;height:100%;margin:0 auto;gap:clamp(8px,calc(var(--u,1vh)*1.4),18px);grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-rows:auto}
 #crew li{min-height:0}
 #crew button{padding:0;border-radius:16px;min-height:0;overflow:hidden;display:block}
 #crew svg.elf{position:absolute;top:6px;left:4px;width:calc(100% - 8px);height:calc(100% - 36px);max-width:none}
-#crew .nm{position:absolute;left:0;right:0;bottom:5px;font-size:clamp(14px,2.2vh,20px);line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#crew .nm{position:absolute;left:0;right:0;bottom:5px;font-size:clamp(14px,calc(var(--u,1vh)*2.2),20px);line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @keyframes bob{to{transform:translateY(-1.5px)}}
 @keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 @keyframes pant{to{transform:scaleY(.72)}}
@@ -251,17 +251,21 @@ probe.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:1px;point
 document.body.appendChild(probe);
 const root = document.documentElement;
 const fitH = () => {
-  const seen = Math.min(innerHeight, root.clientHeight || innerHeight, window.visualViewport?.height || innerHeight, probe.getBoundingClientRect().bottom);
-  root.style.setProperty("--app-h", Math.floor(seen) + "px");
-  let tries = 0;
-  const check = () => {
-    const over = root.scrollHeight - Math.min(innerHeight, window.visualViewport?.height || innerHeight);
-    if (over > 0 && tries++ < 4) {
-      root.style.setProperty("--app-h", Math.floor(parseFloat(root.style.getPropertyValue("--app-h")) - over - 2) + "px");
-      requestAnimationFrame(check);
-    } else if (scrollY) scrollTo(0, 0);
+  const vis = Math.floor(Math.min(innerHeight, root.clientHeight || innerHeight, window.visualViewport?.height || innerHeight, probe.getBoundingClientRect().bottom));
+  const apply = h => {
+    root.style.setProperty("--app-h", h + "px");
+    root.style.setProperty("--u", (h/100) + "px");
+    document.body.style.setProperty("height", h + "px", "important");
+    document.body.style.setProperty("min-height", "0", "important");
+    document.body.style.setProperty("max-height", h + "px", "important");
   };
-  requestAnimationFrame(check);
+  apply(vis);
+  // verify against the body's actual size; if the browser still renders it taller, say so in ?debug
+  requestAnimationFrame(() => {
+    const real = document.body.getBoundingClientRect().height;
+    window.__fit = {vis, real: Math.round(real)};
+    if (scrollY) scrollTo(0, 0);
+  });
 };
 fitH();
 for (const ev of ["resize","orientationchange","load","pageshow"]) addEventListener(ev, fitH);
@@ -281,12 +285,12 @@ if (/[?&]debug\b/.test(location.search)) {
     const wide = [...document.querySelectorAll("body *")].filter(e=>!e.closest("#snow")&&!e.closest("pre")).map(e=>[e,e.getBoundingClientRect()]).sort((a,b)=>b[1].right-a[1].right)[0];
     const tag = e => e.tagName.toLowerCase() + (e.id?"#"+e.id:"") + (typeof e.className==="string"&&e.className?"."+e.className.split(" ")[0]:"");
     box.textContent = [
-      "build 8",
+      "build 9",
       "inner " + innerWidth + " x " + innerHeight + "   client " + r.clientWidth + " x " + r.clientHeight,
       "visual " + (v ? Math.round(v.width) + " x " + Math.round(v.height) + "  scale " + v.scale.toFixed(2) + "  offTop " + Math.round(v.offsetTop) : "n/a"),
       "screen " + screen.width + " x " + screen.height + "  dpr " + devicePixelRatio,
       "page " + r.scrollWidth + " x " + r.scrollHeight + "   scrollY " + Math.round(scrollY),
-      "--app-h " + (r.style.getPropertyValue("--app-h") || "unset") + "   body h " + Math.round(document.body.getBoundingClientRect().height),
+      "build 9 fit " + JSON.stringify(window.__fit||{}) + "  body h " + Math.round(document.body.getBoundingClientRect().height) + "  100vh=" + (()=>{const t=document.createElement("div");t.style.height="100vh";document.body.appendChild(t);const h=t.getBoundingClientRect().height;t.remove();return Math.round(h)})(),
       "h1 font " + getComputedStyle(document.querySelector("h1")).fontSize + "  p font " + getComputedStyle(document.querySelector("header p")).fontSize,
       "lowest name bottom " + Math.round(Math.max(...names.map(n=>n.bottom))),
       "lowest thing " + tag(low[0]) + " " + Math.round(low[1].bottom),
