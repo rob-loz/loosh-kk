@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#11402f,#0a261c);--ink:#fff8ec;--red:#d7263d;--gold:#f6c445;--card:light-dark(#1a5240,#123527);--paper:#fff8ec;--dark:#1d1a16}
 *{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2{font-family:"Mountains of Christmas",cursive;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer}
@@ -19,7 +20,7 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 <style>
-#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow{position:fixed;inset:0;bottom:auto;height:var(--app-h,100%);pointer-events:none;overflow:hidden;z-index:0}
 #snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(30px,105vh)}}
 header{position:relative;z-index:1;text-align:center;padding:36px 16px 8px;background:linear-gradient(var(--red),var(--red)) bottom/100% 0 no-repeat}
@@ -30,7 +31,7 @@ header p{margin:6px auto 0;max-width:34em;font-size:18px}
 <div id="snow"></div>
 <header>
   <h1>Loosh Kris Kringle</h1>
-  <p>Find your elf, tap it, and enter your secret code to find out who you're buying for. Shh, no peeking at anyone else's!</p>
+  <p>Find your elf, tap it, and enter your secret code to find out who you're buying for.</p>
   <div class="garland"></div>
 </header>
 
@@ -43,7 +44,7 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px 16p
 #crew svg.elf{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
 #crew .nm{display:block;font-weight:900;font-size:clamp(16px,3vw,20px);margin-top:4px}
 .yw{position:relative;max-width:760px;margin:0 auto}
-#yard{position:absolute;inset:-20px;pointer-events:none;z-index:2}
+#yard{position:absolute;inset:-20px 0 0;pointer-events:none;z-index:2;overflow:hidden}
 .dog{position:absolute;left:0;top:0;will-change:transform}
 .dog .fl{transition:transform .2s ease-out}.dog.r .fl{transform:scaleX(-1)}
 .dog svg{width:100%;height:auto;display:block;overflow:visible}
@@ -53,8 +54,8 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px 16p
 .dog .tg{animation:pant .28s infinite alternate;transform-box:fill-box;transform-origin:50% 0}
 .woof{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:#fff;color:#1d1a16;font:900 13px Nunito,sans-serif;padding:2px 8px;border-radius:10px;white-space:nowrap;animation:pop .3s}
 @media (max-width:700px){
-html,body{height:100%;overflow:hidden}
-body{display:flex;flex-direction:column;height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow:hidden}
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow-x:clip}
 header{padding:10px 12px 0;flex:none}
 header h1{font-size:clamp(30px,9vw,40px)}
 header p{font-size:13px;line-height:1.35;margin-top:4px}
@@ -280,8 +281,9 @@ const measure = () => {
   const rows = [...new Set(t.map(x=>Math.round(x.t)))].sort((a,b)=>a-b).map(top=>t.filter(x=>Math.round(x.t)===top));
   const ys = [rows[0][0].t + 16];
   for (let i=0;i<rows.length-1;i++) ys.push((rows[i][0].b + rows[i+1][0].t)/2 + 6);
-  ys.push(rows.at(-1)[0].b + 16);
-  const xl = Math.min(...t.map(x=>x.l)) - 4, xr = Math.max(...t.map(x=>x.r)) + 4;
+  ys.push(rows.at(-1)[0].b - 2);
+  const half = Math.max(...pack.map(d=>tw*d.w))/2, yw = yard.clientWidth;
+  const xl = Math.max(Math.min(...t.map(x=>x.l)) - 4, half*.6), xr = Math.min(Math.max(...t.map(x=>x.r)) + 4, yw - half*.6);
   path = [];
   ys.forEach((y,i)=>{ const a = i%2 ? [xr,xl] : [xl,xr]; path.push([a[0],y],[a[1],y]); });
   if (ys.length%2) path.push([xr, ys.at(-1)+0.01],[xr+0.01,ys[0]]); // odd count: back up the right side
