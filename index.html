@@ -97,9 +97,23 @@ main{flex:1;min-height:0;width:100%;display:flex;padding:clamp(8px,calc(var(--u,
 #gift:not(.open){animation:wobble 1.6s infinite}
 @keyframes wobble{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}}
 #who{display:none}
+.sheet{max-height:calc(var(--app-h,100vh) - 24px);overflow-y:auto;overscroll-behavior:contain}
+#who svg.elf{width:84px}
+.wl{text-align:left;border-top:2px dashed #e3d6c3;margin-top:14px;padding-top:12px}
+.wl h3{font:900 18px Nunito,sans-serif;color:#11402f;margin:0 0 6px}
+.their{margin:0;padding-left:20px}.their li{margin:4px 0}.their a{color:var(--red);font-weight:700}
+.muted{color:#6b6257}.small{font-size:14px;margin:0 0 8px}.their li.muted{list-style:none;margin-left:-20px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin:0 0 10px;padding:8px;background:#fff;border:2px solid #e3d6c3;border-radius:12px}
+.wrow input{font:16px Nunito,sans-serif;padding:8px 10px;border:2px solid #cfc2ae;border-radius:10px;width:100%;color:var(--dark);background:#fff}
+.wrow input:first-child{grid-column:1}.wrow input[type=url]{grid-column:1;font-size:15px}
+.wrow .del{grid-column:2;grid-row:1/3;background:#f3e9dc;border:0;border-radius:10px;font-size:24px;color:var(--red);min-height:44px}
+.add{background:none;border:2px dashed #11402f;color:#11402f;border-radius:12px;padding:10px;width:100%;font-weight:900;min-height:44px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.go.ghost{background:#11402f;margin-top:16px}
+.go:disabled{opacity:.6}
 #who.on{display:block;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.2);opacity:0}}
-#who .big{font:700 48px "Mountains of Christmas",cursive;color:#11402f;line-height:1}
+#who .big{font:700 42px "Mountains of Christmas",cursive;color:#11402f;line-height:1;margin:4px 0}
 
 .conf{position:fixed;top:-12px;width:10px;height:16px;z-index:9;pointer-events:none;animation:drop 2.4s ease-in forwards}
 @keyframes drop{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
@@ -121,7 +135,7 @@ main{flex:1;min-height:0;width:100%;display:flex;padding:clamp(8px,calc(var(--u,
 </div>
 
 <script>
-const DATA = {"iter": 150000, "blobs": {"Lou": {"s": "oAKWfZ2CSouN6cixZWM//w==", "i": "bl9tCUpCiQBZFKVu", "c": "u9CML4dpkETQLPAkjBYnGXUjL6HV3+m8+BTVQlaR71s="}, "Rob": {"s": "HCYe3dlhHq9nPGZCNT3kUQ==", "i": "7jbZAnMELgohOwEP", "c": "n82xeG1MaefLrsunkMig/H4cL2lEV8HCIvUMbllO8A=="}, "Holly": {"s": "6dN0MRPgnSOKrVS5N0/7lg==", "i": "v3rJD6KwadPqXHx5", "c": "p2FTS/Uok1v9A4mH+rwVTiN8Q4BI4o/mD+V7jZQ="}, "Jeremy": {"s": "b3043px2a9Oq/SkphhBkcA==", "i": "Gy/v0zgRI1uRVATY", "c": "LKyTuNSLIkbwgvWqDiBWNtkDRAqga19/heLgguD1Rw=="}, "Ivy": {"s": "fezcu1xjkIl5/rBYiwWyvw==", "i": "rSHEA0iQdFntzgGy", "c": "H3R9qOY3UO/B+7Z1qkkZm/tU5VI/dF9wWazBfpU="}, "Tom": {"s": "LoggPD3JjsvJJ1aOQDyILw==", "i": "q7U2xAKHZIrWdSmD", "c": "/nIpcV8vnjJDmXeAtoiMyWYFNhhJ5RcSp3VZApk="}, "Lizzy": {"s": "0xm6bFy+8H9y2/HYsPfnXA==", "i": "1yRLkpCYCLfdTUHt", "c": "4u07a59dEcO5NEkl1fCf1dGM831oCvYKIXW3cY4="}}};
+const DATA = {"iter": 150000, "blobs": {"Lou": {"s": "8TUxh4qMYf+vPv0SDPebrQ==", "i": "zGrI3fGjy5FAKl8M", "c": "MzAfyCvPgYMBcdPo6QUgcW8p3wmA6FknPbgqykNVbIWgHbTSPNosHkqVZK33RzaYIP8t/77tV1huXuiv44qALfgNxyuulo0cZPQ="}, "Rob": {"s": "YT8JU2y3YRM+QxCiTfaYSA==", "i": "z42WP6F8VkEihlv2", "c": "q4Pw2K99MQpou4oKpnfD9AcnofAr2sD1Spr951yuLTQ8DsY6bvDtQzXRd3bx/Y5/KOLrjbc17L/CdyGs24hX/MMEa6dEBPxMTw=="}, "Holly": {"s": "6NYGb/AeAasacfH4ynamuA==", "i": "5f/SSj29PMxg0Wzk", "c": "mbKyuFFqaR9kzCkHRm9QZa+7/TeZytdHvuVA8icrnAXtbcYjeL7QZ8JjboZkKBSOUw8VCv36V121cS3Hli7tjJBk8r2gfEM="}, "Jeremy": {"s": "58YYzYoDtWkEEiHVzcAPuQ==", "i": "XpUpxifSdjAgcH85", "c": "pZ3qwLdCtu96IZowYHX79plr1iFTnldd5tY6lkVCq0eaG/tuFAz1CGT/+xrlM2Hj5oKG0HgpidzWPNGb6bwqImgVy1vxLYLcVQ=="}, "Ivy": {"s": "4PO7YKNPbqRejE35kruaBQ==", "i": "truFrfTawH2NAKZG", "c": "CUc5ozCH5fkCecZKQH3rhs6hdKKafe3gkGr3jMmJaBXJ1EornH2uchJDuP2tXRLKNcge9tYAKXAfPq0skOTZAnJuRcz6yt0="}, "Tom": {"s": "urSqnKeTfu+MUV/yDyDVfA==", "i": "04umnBH4V1vqBXLT", "c": "6xhzrma9AT7Wi6e0KJO+fP0gGxkfLJTOzlK3e8hoRlRXDZ8SUmQUpKScuRwBgo+1rMXkMQIGbY9/5TSqY0S7JC7AC4U9/is="}, "Lizzy": {"s": "nilr5BD/P7WLZMCrwtwcJw==", "i": "qxkd+iKr1Vj7AwER", "c": "rZk+oW2jurkzSyh6kbeb3/WpoNoH32NJbKqFd2ZIa2c8qyh8OPYWQrSzjnXqtkYW7B2+SsC2eOTYKiz0MoADpwjqgxSxi/U="}}};
 {
 /* ---- looks: placeholders until photos arrive ---- */
 const LOOK = {
@@ -408,12 +422,12 @@ async function unlock(name, code){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
   const key = await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(b.s),iterations:DATA.iter,hash:"SHA-256"}, base, {name:"AES-GCM",length:256}, false, ["decrypt"]);
   const pt = await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(b.i)}, key, b64(b.c));
-  return JSON.parse(new TextDecoder().decode(pt)).to;
+  return JSON.parse(new TextDecoder().decode(pt));
 }
 
 /* ---- modal flow ---- */
 const $ = id => document.getElementById(id);
-let who = null, target = null;
+let who = null, target = null, myCode = "", token = "", dirty = false;
 const GIFT = `<svg viewBox="0 0 200 190"><rect x="25" y="80" width="150" height="105" rx="8" fill="#d7263d"/><rect x="88" y="80" width="24" height="105" fill="#f6c445"/>
  <g class="lid"><rect x="15" y="58" width="170" height="28" rx="8" fill="#b81d31"/><rect x="88" y="58" width="24" height="28" fill="#f6c445"/>
  <path d="M100 58 C70 20 40 40 70 58 M100 58 C130 20 160 40 130 58" stroke="#f6c445" stroke-width="10" fill="none" stroke-linecap="round"/></g></svg>`;
@@ -426,7 +440,7 @@ function open(n){
   $("login").hidden = false; $("reveal").hidden = true;
   $("modal").classList.add("on"); $("code").focus();
 }
-function shut(){ $("modal").classList.remove("on"); who = target = null; $("who").innerHTML = ""; }
+function shut(){ $("modal").classList.remove("on"); who = target = null; myCode = token = ""; dirty = false; $("who").innerHTML = ""; }
 $("crew").addEventListener("click", e => { const b = e.target.closest("button"); if (b) open(b.dataset.n); });
 $("close").addEventListener("click", shut);
 $("modal").addEventListener("click", e => { if (e.target.id==="modal") shut(); });
@@ -439,7 +453,8 @@ $("f").addEventListener("submit", async e => {
   if (!code) return;
   $("err").textContent = "Checking with the North Pole…";
   try {
-    target = await unlock(who, code);
+    const res = await unlock(who, code);
+    target = res.to; token = res.rt || ""; myCode = code;
     $("login").hidden = true; $("reveal").hidden = false;
     show();
   } catch {
@@ -448,15 +463,84 @@ $("f").addEventListener("submit", async e => {
   }
 });
 function show(){
-  {
-    $("who").innerHTML = `<p>You're the Kris Kringle for…</p>${elf(look(target), target)}
-      <p class="big">${esc(target)}!</p><p><b>The budget is $30.</b></p><p>Keep it secret. Keep it safe.</p>
-      <button class="go" id="hide">Got it, hide this</button>`;
-    $("who").className = "on";
-    $("hide").addEventListener("click", shut);
-    $("hide").focus();
-    confetti();
+  $("who").innerHTML = `<p>You're the Kris Kringle for…</p>${elf(look(target), target)}
+    <p class="big">${esc(target)}!</p><p><b>The budget is $30.</b> Keep it secret. Keep it safe.</p>
+    <section class="wl"><h3>${esc(target)}'s wishlist</h3><ul id="theirs" class="their"><li class="muted">Loading…</li></ul></section>
+    <section class="wl"><h3>Your wishlist</h3><p class="muted small">Only the person buying for you can see this.</p>
+      <div id="mine"></div>
+      <button class="add" id="addItem" type="button">+ Add an item</button>
+      <div class="row"><button class="go" id="saveList" type="button">Save my wishlist</button><span id="wlStatus" class="muted small" aria-live="polite"></span></div>
+    </section>
+    <button class="go ghost" id="hide">Done</button>`;
+  $("who").className = "on";
+  $("hide").addEventListener("click", async () => { if (dirty) await saveMine(); shut(); });
+  $("addItem").addEventListener("click", () => { addRow(); markDirty(); $("mine").lastElementChild?.querySelector("input")?.focus(); });
+  $("saveList").addEventListener("click", saveMine);
+  $("mine").addEventListener("input", markDirty);
+  $("mine").addEventListener("click", e => { const x = e.target.closest(".del"); if (x) { x.parentElement.remove(); markDirty(); } });
+  dirty = false;
+  loadTheirs(); loadMine();
+  confetti();
+}
+
+/* ---- wishlists (saved in Supabase; tables are locked, the page can only call these checked functions) ---- */
+const API = "https://oekhvdicoykiwfpmoefc.supabase.co/rest/v1/rpc/";
+const KEY = "sb_publishable_dJKt3QqWqJDrXxccVS0rLw_N2z55SnG";
+async function rpc(fn, body){
+  const r = await fetch(API + fn, {method:"POST", headers:{"apikey":KEY, "Content-Type":"application/json"}, body:JSON.stringify(body)});
+  if (!r.ok) throw new Error((await r.json().catch(()=>({}))).message || ("HTTP " + r.status));
+  return r.json();
+}
+const safeLink = u => /^https?:\/\//i.test(u || "") ? u : "";
+function listItem(it){
+  const li = document.createElement("li");
+  const link = safeLink(it.link);
+  if (link) { const a = document.createElement("a"); a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = it.item; li.append(a); }
+  else li.textContent = it.item;
+  return li;
+}
+async function loadTheirs(){
+  const ul = $("theirs"), name = target;
+  try {
+    if (!token) throw new Error("no token");
+    const items = await rpc("kk_their_list", {p_name:name, p_token:token});
+    if (name !== target) return;
+    ul.replaceChildren(...(items.length ? items.map(listItem) : [Object.assign(document.createElement("li"), {className:"muted", textContent:`${name} hasn't added anything yet. Check back later!`})]));
+  } catch (e) {
+    ul.replaceChildren(Object.assign(document.createElement("li"), {className:"muted", textContent:"Couldn't load the wishlist right now. Try again in a bit."}));
   }
+}
+function addRow(it = {item:"", link:""}){
+  if ($("mine").children.length >= 20) return;
+  const row = document.createElement("div"); row.className = "wrow";
+  const a = document.createElement("input"); a.maxLength = 200; a.placeholder = "Something you'd like"; a.value = it.item || ""; a.setAttribute("aria-label","Wishlist item");
+  const b = document.createElement("input"); b.type = "url"; b.maxLength = 500; b.placeholder = "Link (optional)"; b.value = it.link || ""; b.setAttribute("aria-label","Link for this item (optional)");
+  const x = document.createElement("button"); x.type = "button"; x.className = "del"; x.textContent = "×"; x.setAttribute("aria-label","Remove this item");
+  row.append(a, b, x); $("mine").append(row);
+}
+const markDirty = () => { dirty = true; $("wlStatus").textContent = "Not saved yet"; };
+async function loadMine(){
+  try {
+    const items = await rpc("kk_my_list", {p_name:who, p_code:myCode});
+    $("mine").replaceChildren();
+    (items.length ? items : [{item:"",link:""}]).forEach(addRow);
+    dirty = false; $("wlStatus").textContent = items.length ? "" : "Add a few ideas!";
+  } catch (e) {
+    $("mine").replaceChildren(); addRow();
+    $("wlStatus").textContent = "Couldn't load your wishlist right now.";
+  }
+}
+async function saveMine(){
+  const rows = [...$("mine").querySelectorAll(".wrow")].map(r => { const [a,b] = r.querySelectorAll("input"); return {item:a.value.trim(), link:b.value.trim()}; }).filter(r => r.item);
+  const bad = rows.find(r => r.link && !safeLink(r.link));
+  if (bad) { $("wlStatus").textContent = `Links need to start with https:// (check "${bad.item}")`; return; }
+  $("wlStatus").textContent = "Saving…"; $("saveList").disabled = true;
+  try {
+    const n = await rpc("kk_save_list", {p_name:who, p_code:myCode, p_items:rows.map(r => ({item:r.item, link:r.link || null}))});
+    dirty = false; $("wlStatus").textContent = `Saved ✓ (${n} item${n===1?"":"s"})`;
+  } catch (e) {
+    $("wlStatus").textContent = "Couldn't save. Check your connection and try again.";
+  } finally { $("saveList").disabled = false; }
 }
 function confetti(){
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
