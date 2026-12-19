@@ -44,7 +44,7 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px 16p
 #crew svg.elf{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
 #crew .nm{display:block;font-weight:900;font-size:clamp(16px,3vw,20px);margin-top:4px}
 .yw{position:relative;max-width:760px;margin:0 auto}
-#yard{position:absolute;inset:-20px 0 0;pointer-events:none;z-index:2;overflow:hidden}
+#yard{position:absolute;inset:-20px 0 0;pointer-events:none;z-index:2}
 .dog{position:absolute;left:0;top:0;will-change:transform}
 .dog .fl{transition:transform .2s ease-out}.dog.r .fl{transform:scaleX(-1)}
 .dog svg{width:100%;height:auto;display:block;overflow:visible}
@@ -53,21 +53,20 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px 16p
 .dog.run .lg2{animation-direction:alternate-reverse}
 .dog .tg{animation:pant .28s infinite alternate;transform-box:fill-box;transform-origin:50% 0}
 .woof{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:#fff;color:#1d1a16;font:900 13px Nunito,sans-serif;padding:2px 8px;border-radius:10px;white-space:nowrap;animation:pop .3s}
-@media (max-width:700px){
+/* one screen, no scrolling, on every device */
 html,body{height:100%}
 body{display:flex;flex-direction:column;height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow-x:clip}
-header{padding:10px 12px 0;flex:none}
-header h1{font-size:clamp(30px,9vw,40px)}
-header p{font-size:13px;line-height:1.35;margin-top:4px}
-.garland{margin-top:6px}
-main{flex:1;min-height:0;width:100%;display:flex;padding:10px 10px max(28px,calc(env(safe-area-inset-bottom) + 16px))}
+header{flex:none;padding:clamp(8px,2.5vh,28px) 12px 0}
+header h1{font-size:clamp(30px,min(9vw,7vh),68px)}
+header p{font-size:clamp(13px,1.9vh,18px);line-height:1.35;margin-top:4px}
+.garland{margin-top:clamp(6px,1.5vh,16px)}
+main{flex:1;min-height:0;width:100%;display:flex;padding:clamp(8px,1.6vh,18px) 10px max(28px,calc(env(safe-area-inset-bottom) + 16px))}
 .yw{flex:1;min-height:0;display:flex;width:100%}
-#crew{flex:1;height:100%;margin:0;gap:8px;grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-rows:auto}
+#crew{flex:1;height:100%;margin:0 auto;gap:clamp(8px,1.4vh,18px);grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-rows:auto}
 #crew li{min-height:0}
 #crew button{padding:0;border-radius:16px;min-height:0;overflow:hidden;display:block}
-#crew svg.elf{position:absolute;top:4px;left:4px;width:calc(100% - 8px);height:calc(100% - 32px);max-width:none}
-#crew .nm{position:absolute;left:0;right:0;bottom:4px;font-size:15px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-}
+#crew svg.elf{position:absolute;top:6px;left:4px;width:calc(100% - 8px);height:calc(100% - 36px);max-width:none}
+#crew .nm{position:absolute;left:0;right:0;bottom:5px;font-size:clamp(14px,2.2vh,20px);line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @keyframes bob{to{transform:translateY(-1.5px)}}
 @keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 @keyframes pant{to{transform:scaleY(.72)}}
@@ -252,7 +251,6 @@ probe.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:1px;point
 document.body.appendChild(probe);
 const root = document.documentElement;
 const fitH = () => {
-  if (!matchMedia("(max-width:700px)").matches) { root.style.removeProperty("--app-h"); return; }
   const seen = Math.min(innerHeight, root.clientHeight || innerHeight, window.visualViewport?.height || innerHeight, probe.getBoundingClientRect().bottom);
   root.style.setProperty("--app-h", Math.floor(seen) + "px");
   let tries = 0;
@@ -306,7 +304,7 @@ const measure = () => {
   for (let i=0;i<rows.length-1;i++) ys.push((rows[i][0].b + rows[i+1][0].t)/2 + 6);
   ys.push(rows.at(-1)[0].b - 2);
   const half = Math.max(...pack.map(d=>tw*d.w))/2, yw = yard.clientWidth;
-  const xl = Math.max(Math.min(...t.map(x=>x.l)) - 4, half*.6), xr = Math.min(Math.max(...t.map(x=>x.r)) + 4, yw - half*.6);
+  const xl = Math.max(Math.min(...t.map(x=>x.l)) - 4, half + 2), xr = Math.min(Math.max(...t.map(x=>x.r)) + 4, yw - half - 2);
   path = [];
   ys.forEach((y,i)=>{ const a = i%2 ? [xr,xl] : [xl,xr]; path.push([a[0],y],[a[1],y]); });
   if (ys.length%2) path.push([xr, ys.at(-1)+0.01],[xr+0.01,ys[0]]); // odd count: back up the right side
