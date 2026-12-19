@@ -450,7 +450,7 @@ $("f").addEventListener("submit", async e => {
 function show(){
   {
     $("who").innerHTML = `<p>You're the Kris Kringle for…</p>${elf(look(target), target)}
-      <p class="big">${esc(target)}!</p><p>Keep it secret. Keep it safe.</p>
+      <p class="big">${esc(target)}!</p><p><b>The budget is $30.</b></p><p>Keep it secret. Keep it safe.</p>
       <button class="go" id="hide">Got it, hide this</button>`;
     $("who").className = "on";
     $("hide").addEventListener("click", shut);
