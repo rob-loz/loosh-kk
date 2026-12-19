@@ -100,8 +100,6 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px 16p
       <p id="err" aria-live="polite"></p>
     </div>
     <div id="reveal" hidden>
-      <p><b>Your present is here!</b> Tap it to unwrap.</p>
-      <button id="gift" aria-label="Unwrap present"></button>
       <div id="who" aria-live="polite"></div>
     </div>
   </div>
@@ -369,25 +367,23 @@ $("f").addEventListener("submit", async e => {
   try {
     target = await unlock(who, code);
     $("login").hidden = true; $("reveal").hidden = false;
-    $("gift").className = ""; $("gift").innerHTML = GIFT; $("who").className = ""; $("who").innerHTML = "";
-    $("gift").focus();
+    show();
   } catch {
     $("err").textContent = fibs[Math.floor(Math.random()*fibs.length)];
     $("sheet").classList.remove("shake"); void $("sheet").offsetWidth; $("sheet").classList.add("shake");
   }
 });
-$("gift").addEventListener("click", () => {
-  if (!target || $("gift").classList.contains("open")) return;
-  $("gift").classList.add("open");
-  setTimeout(() => {
+function show(){
+  {
     $("who").innerHTML = `<p>You're the Kris Kringle for…</p>${elf(look(target), target)}
       <p class="big">${esc(target)}!</p><p>Keep it secret. Keep it safe.</p>
       <button class="go" id="hide">Got it, hide this</button>`;
     $("who").className = "on";
     $("hide").addEventListener("click", shut);
+    $("hide").focus();
     confetti();
-  }, 550);
-});
+  }
+}
 function confetti(){
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   const cols = ["#d7263d","#f6c445","#2e8b57","#fff","#1f6fb2"];
